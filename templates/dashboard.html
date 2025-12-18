@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard | Expense Tracker</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+    <h2>Dashboard</h2>
+
+    <p><strong>Total Income:</strong> ₹ {{ total_income }}</p>
+    <p><strong>Total Expense:</strong> ₹ {{ total_expense }}</p>
+    <p><strong>Total Savings:</strong> ₹ {{ savings }}</p>
+
+    <hr>
+
+    <a href="{{ url_for('add_income') }}">Add Monthly Income</a> |
+    <a href="{{ url_for('add_expense') }}">Add Expense</a> |
+    <a href="{{ url_for('logout') }}">Logout</a>
+
+    <hr>
+
+     <h3>Your Expenses</h3>
+
+    <table border="1">
+        <tr>
+            <th>Date</th>
+            <th>Category</th>
+            <th>Amount (₹)</th>
+            <th>Action</th>
+        </tr>
+        {% for expense in expenses %}
+        <tr>
+            <td>{{ expense.date }}</td>
+            <td>{{ expense.category }}</td>
+            <td>₹ {{ expense.amount }}</td>
+            <td>
+                <a href="{{ url_for('delete_expense', expense_id=expense.id) }}">
+                    Delete
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+
+    <!-- 🔹 CHART SECTION START -->
+    <h3>Income vs Expense Chart</h3>
+
+    <canvas id="financeChart" width="100" height="100"></canvas>
+
+    <!-- Chart.js CDN (NO FILE NEEDED) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        const ctx = document.getElementById('financeChart').getContext('2d');
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Income', 'Expense', 'Savings'],
+                datasets: [{
+                    label: 'Amount in ₹',
+                    data: [
+                        {{ total_income }},
+                        {{ total_expense }},
+                        {{ savings }}
+                    ]
+                }]
+            }
+        });
+    </script>
+    <!-- 🔹 CHART SECTION END -->
+
+    <hr>
+
+
+    <footer>
+    &copy; 2025 Sakshi Khaire
+</footer>
+
+   
+</body>
+</html>

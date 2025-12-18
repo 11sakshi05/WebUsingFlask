@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Expense</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+    <h2>Add Expense</h2>
+
+    <form method="POST">
+        <label>Category:</label><br>
+        <select name="category" required>
+            <option>Food</option>
+            <option>Travel</option>
+            <option>Rent</option>
+            <option>Shopping</option>
+            <option>Medical</option>
+            <option>Education</option>
+            <option>Others</option>
+        </select><br><br>
+
+        <label>Amount (₹):</label><br>
+        <input type="number" name="amount" required><br><br>
+
+        <label>Date:</label><br>
+        <input type="date" name="date" required><br><br>
+
+        <button type="submit">Add Expense</button>
+    </form>
+
+    <br>
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+</body>
+</html>

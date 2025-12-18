@@ -1,0 +1,89 @@
+/* ---- General Page ---- */
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f4f6f8;
+    color: #333;
+}
+
+/* ---- Headings ---- */
+h2 {
+    color: #2c3e50;
+}
+
+h3 {
+    color: #34495e;
+}
+
+/* ---- Links ---- */
+a {
+    text-decoration: none;
+    color: #2980b9;
+}
+
+a:hover {
+    color: #1c5980;
+}
+
+/* ---- Table ---- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #2980b9;
+    color: #fff;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* ---- Forms ---- */
+form input, form select, form button {
+    padding: 8px;
+    margin: 5px 0;
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+}
+
+form button {
+    background-color: #2980b9;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: #1c5980;
+}
+
+/* ---- Chart Canvas ---- */
+canvas {
+    max-width: 600px;
+    margin-top: 20px;
+}
+
+/* Footer style  */
+footer {
+    width: 100%;
+    padding: 10px 0;
+    background-color: #f4f6f8;
+    position: relative;
+    bottom: 0;
+    font-size: 14px;
+    color: #555;
+    text-align: center;
+    margin-top: 30px;
+}
+
